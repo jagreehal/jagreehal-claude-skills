@@ -1,6 +1,6 @@
 # Web Interface Guidelines
 
-Concise rules for building accessible, fast, delightful UIs, supporting [react-development](SKILL.md). Use MUST/SHOULD/NEVER to guide decisions.
+Concise rules for building accessible, fast, delightful UIs, supporting `react-development`. Use MUST/SHOULD/NEVER to guide decisions.
 
 ## Interactions
 

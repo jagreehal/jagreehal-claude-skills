@@ -5,16 +5,24 @@
   },
   "metadata": {
     "description": "TypeScript patterns and skills for production-grade AI-assisted development",
-    "version": "3.4.0"
+    "version": "3.8.0"
   },
   "plugins": [
     {
       "name": "typescript-patterns",
       "source": "./",
       "description": "Core TypeScript architecture: fn(args, deps), Result types, Zod validation, observability, and resilience patterns",
-      "version": "1.1.0",
+      "version": "1.3.0",
       "license": "MIT",
-      "keywords": ["typescript", "patterns", "dependency-injection", "result-types", "zod", "architecture", "observability"],
+      "keywords": [
+        "typescript",
+        "patterns",
+        "dependency-injection",
+        "result-types",
+        "zod",
+        "architecture",
+        "observability"
+      ],
       "category": "development",
       "skills": [
         "./skills/fn-args-deps",
@@ -31,15 +39,24 @@
     {
       "name": "testing-tdd",
       "source": "./",
-      "description": "TDD workflow and testing strategies: red-green-refactor, test pyramid, performance testing",
-      "version": "1.1.0",
+      "description": "TDD workflow and testing strategies: red-green-refactor, test pyramid, mutation testing, performance testing",
+      "version": "1.3.0",
       "license": "MIT",
-      "keywords": ["tdd", "testing", "vitest", "performance", "test-driven-development"],
+      "keywords": [
+        "tdd",
+        "testing",
+        "vitest",
+        "stryker",
+        "mutation-testing",
+        "performance",
+        "test-driven-development"
+      ],
       "category": "development",
       "skills": [
         "./skills/tdd-workflow",
         "./skills/testing-strategy",
         "./skills/writing-tests",
+        "./skills/mutation-testing",
         "./skills/performance-testing"
       ]
     },
@@ -47,9 +64,15 @@
       "name": "communication-behavior",
       "source": "./",
       "description": "Claude communication style: critical peer, concise output, confidence levels, research-first approach",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "MIT",
-      "keywords": ["communication", "behavior", "personality", "concise", "research"],
+      "keywords": [
+        "communication",
+        "behavior",
+        "personality",
+        "concise",
+        "research"
+      ],
       "category": "productivity",
       "skills": [
         "./skills/critical-peer",
@@ -64,9 +87,16 @@
       "name": "workflow-productivity",
       "source": "./",
       "description": "Session and task management: continuity, verification, design exploration, git worktrees, parallel agents",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "MIT",
-      "keywords": ["workflow", "productivity", "session", "tasks", "git-worktrees", "verification"],
+      "keywords": [
+        "workflow",
+        "productivity",
+        "session",
+        "tasks",
+        "git-worktrees",
+        "verification"
+      ],
       "category": "productivity",
       "skills": [
         "./skills/session-continuity",
@@ -85,9 +115,17 @@
       "name": "frontend-react",
       "source": "./",
       "description": "Frontend development: React patterns, testable+storybookable components, Storybook journeys, UI design principles, browser automation",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "license": "MIT",
-      "keywords": ["react", "frontend", "storybook", "testing", "msw", "ui", "browser-automation"],
+      "keywords": [
+        "react",
+        "frontend",
+        "storybook",
+        "testing",
+        "msw",
+        "ui",
+        "browser-automation"
+      ],
       "category": "development",
       "skills": [
         "./skills/react-development",
@@ -100,10 +138,21 @@
     {
       "name": "documentation-architecture",
       "source": "./",
-      "description": "Documentation and system design: standards, architecture decisions, structured writing, data visualization, SPINE framework for articles, story-led policy explanations",
-      "version": "1.8.0",
+      "description": "Documentation and system design: standards, architecture decisions, structured writing, data visualization, SPINE framework for articles, story-led policy explanations, and self-contained HTML policy pages",
+      "version": "1.12.0",
       "license": "MIT",
-      "keywords": ["documentation", "architecture", "adr", "design", "visualization", "technical-writing", "articles", "policy", "compliance"],
+      "keywords": [
+        "documentation",
+        "architecture",
+        "adr",
+        "design",
+        "visualization",
+        "technical-writing",
+        "articles",
+        "policy",
+        "compliance",
+        "html"
+      ],
       "category": "development",
       "skills": [
         "./skills/documentation-standards",
@@ -112,16 +161,22 @@
         "./skills/data-visualization",
         "./skills/design-principles",
         "./skills/spine-framework",
-        "./skills/policy-story-explainer"
+        "./skills/policy-story-explainer",
+        "./skills/policy-html-explainer"
       ]
     },
     {
       "name": "debugging-analysis",
       "source": "./",
       "description": "Debugging methodologies: evidence-based debugging, code flow analysis, instrumentation",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "MIT",
-      "keywords": ["debugging", "analysis", "instrumentation", "code-flow"],
+      "keywords": [
+        "debugging",
+        "analysis",
+        "instrumentation",
+        "code-flow"
+      ],
       "category": "development",
       "skills": [
         "./skills/debugging-methodology",
@@ -132,9 +187,14 @@
       "name": "skill-authoring",
       "source": "./",
       "description": "Guide for creating, editing, and reviewing Claude Code skills",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "MIT",
-      "keywords": ["skills", "authoring", "meta", "plugins"],
+      "keywords": [
+        "skills",
+        "authoring",
+        "meta",
+        "plugins"
+      ],
       "category": "development",
       "skills": [
         "./skills/skill-authoring"
@@ -146,7 +206,13 @@
       "description": "Automatic code review triggered on file modifications. Reviews against project-specific rules aligned with TypeScript patterns.",
       "version": "1.0.0",
       "license": "MIT",
-      "keywords": ["code-review", "automation", "hooks", "typescript", "patterns"],
+      "keywords": [
+        "code-review",
+        "automation",
+        "hooks",
+        "typescript",
+        "patterns"
+      ],
       "category": "development"
     },
     {
@@ -155,7 +221,13 @@
       "description": "Capture mistakes and improvement opportunities with 5 whys root cause analysis. Learn from patterns to prevent future issues.",
       "version": "1.0.0",
       "license": "MIT",
-      "keywords": ["learning", "improvement", "5-whys", "root-cause", "tracking"],
+      "keywords": [
+        "learning",
+        "improvement",
+        "5-whys",
+        "root-cause",
+        "tracking"
+      ],
       "category": "development"
     }
   ]

@@ -1,6 +1,6 @@
 # React Patterns: Data, State, Forms, Structure
 
-Deep-dive patterns for [react-development](SKILL.md). Covers React Query, URL state, React 19 hooks, forms, custom hooks, folder structure, and ESLint boundary enforcement.
+Deep-dive patterns for `react-development`. Covers React Query, URL state, React 19 hooks, forms, custom hooks, folder structure, and ESLint boundary enforcement.
 
 ## React Query Patterns
 

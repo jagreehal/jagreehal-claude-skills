@@ -33,6 +33,8 @@ When making ANY change to this repository, you MUST increment versions appropria
 
 ## Skill Structure
 
+Skills follow the create-skill contract: concise, unambiguous, progressively disclosed, agent-actionable.
+
 ### Frontmatter Requirements
 
 Every skill must have:
@@ -40,27 +42,46 @@ Every skill must have:
 ```yaml
 ---
 name: skill-name
-description: "Brief description of what the skill does"
+description: >-
+  [Third-person capability]. Use this skill when [triggers/phrasing].
+  Do not use when/for [material near misses / adjacent skills].
 version: 1.0.0
 libraries: ["library1", "library2"]  # Optional, if skill requires specific libraries
 ---
 ```
 
+- `name`: lowercase kebab-case, ≤64 chars, must match the skill directory
+- `description`: ≤1024 chars; put **all** activation guidance here (body loads only after activation)
+- Literal phrases required: `Use this skill when` (or `whenever`) and material `Do not use when/for`
+- No ellipsis (`...` / `…`) or placeholder sentinels in frontmatter
+
 ### Content Structure
 
-1. **Core Principle** - Why this pattern exists
-2. **Required Behaviors** - What must be done
-3. **Examples** - WRONG vs CORRECT patterns
-4. **Integration** - How it works with other skills
-5. **Rules** - Quick reference checklist
+Keep `SKILL.md` roughly under 150 lines. Prefer short headings, compact bullets, numbered procedures.
+
+1. **Critical rules** — iron laws, safety, mandatory resource loads
+2. **Workflow** — numbered steps; repeat “Before X, read `references/...`” at the step
+3. **Resources** — only real one-level-deep files with purpose + read/use/run condition
+4. **Validation** — exact checks and expected outcomes
+5. **Constraints** — non-goals, judgment boundaries, adjacent-skill notes
+
+Move WRONG vs CORRECT examples, long tables, CLI catalogs, and deep procedures into `references/`. Use `assets/` for templates and `scripts/` for fragile deterministic work.
 
 ### Writing Guidelines
 
-- **Be specific** - Use file:line references, concrete examples
-- **Show patterns** - Always include WRONG vs CORRECT examples
-- **Reference other skills** - Link related patterns
-- **Keep it practical** - Focus on actionable guidance, not theory
+- **Be specific** — file:line references, concrete examples
+- **Show patterns** — WRONG vs CORRECT in `references/` when they change execution
+- **Cross-skill refs** — skill names only (`fn-args-deps`), never relative paths to another skill's `SKILL.md`
+- **Keep it practical** — actionable guidance after activation; no duplicated When-to-Use in the body
 
+### Validation
+
+From the repo root, after adding or editing skills:
+
+```sh
+node scripts/validate-skill-metadata.mjs skills
+node scripts/validate-skill-links.mjs skills
+```
 ## Command Structure
 
 ### Frontmatter
@@ -111,10 +132,11 @@ When adding or modifying skills:
 ## Testing Skills
 
 Before committing changes:
-1. Verify examples compile (if TypeScript)
-2. Check that all file:line references are accurate
-3. Ensure WRONG vs CORRECT examples are clear
-4. Verify integration with other skills is correct
+1. Run `node scripts/validate-skill-metadata.mjs skills` and `node scripts/validate-skill-links.mjs skills`
+2. Verify examples compile (if TypeScript)
+3. Check that all file:line references are accurate
+4. Ensure WRONG vs CORRECT examples in `references/` are clear
+5. Verify cross-skill name references remain accurate
 
 ## Documentation Standards
 
@@ -140,6 +162,17 @@ Skills should reference each other:
 - `observability` → wraps `fn-args-deps` functions
 
 When modifying a skill, check if other skills reference it and update accordingly.
+
+## Hooks
+
+The base plugin's `hooks/hooks.json` registers a `Stop` hook that runs `hooks/tools/checks.sh` when Claude finishes a turn:
+
+- Typechecks (project `typecheck` script, else local `tsc --noEmit`) and lints (project `lint` script) any TypeScript project.
+- On failure, prints errors to stderr and exits `2`, so Claude fixes them before stopping; on success, exits `0` silently.
+- Tests are opt-in via `HOOK_RUN_TESTS=1`.
+- Uses `Stop` (not `PostToolUse`) so checks run once on a consistent tree; a `stop_hook_active` guard prevents loops on unfixable failures.
+
+When editing `checks.sh`, keep it sandbox-safe (no network), fast by default, and exit `0` for non-TS projects so it stays a no-op elsewhere.
 
 ## Marketplace Distribution
 

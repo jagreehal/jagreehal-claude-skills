@@ -24,11 +24,11 @@ This marketplace contains **10 plugins**. Install only what you need.
 | Plugin | Skills | Description |
 |--------|--------|-------------|
 | `typescript-patterns` | 9 | Core TS architecture: fn(args, deps), Result types, Zod, observability |
-| `testing-tdd` | 4 | TDD workflow: red-green-refactor, test pyramid, performance testing |
+| `testing-tdd` | 5 | TDD workflow: red-green-refactor, test pyramid, mutation testing, performance testing |
 | `communication-behavior` | 6 | Claude style: critical peer, concise output, research-first |
 | `workflow-productivity` | 10 | Session management, verification, git worktrees, parallel agents |
 | `frontend-react` | 5 | React patterns, testable+storybookable components, Storybook, UI design, browser automation |
-| `documentation-architecture` | 7 | Documentation standards, ADRs, data visualization, policy explanations |
+| `documentation-architecture` | 8 | Documentation standards, ADRs, data visualization, policy explanations |
 | `debugging-analysis` | 2 | Evidence-based debugging, code flow analysis |
 | `skill-authoring` | 1 | Guide for creating custom skills |
 | `code-review` | - | Auto code review on file modifications (hooks) |
@@ -93,7 +93,7 @@ Core TypeScript architecture patterns for production-grade code.
 | `resilience` | Retry/timeout at workflow level, not in functions |
 | `observability` | `trace()` wrapper, Pino logging, OpenTelemetry |
 
-### testing-tdd (4 skills)
+### testing-tdd (5 skills)
 
 TDD workflow and comprehensive testing strategies.
 
@@ -102,6 +102,7 @@ TDD workflow and comprehensive testing strategies.
 | `tdd-workflow` | Red-green-refactor with Result type testing |
 | `testing-strategy` | Test pyramid with vitest-mock-extended |
 | `writing-tests` | Test naming, assertions, edge case checklists (BugMagnet-based) |
+| `mutation-testing` | Stryker setup, diff-scoped runs, killing surviving mutants (PR-readiness gate) |
 | `performance-testing` | Load testing, chaos engineering, trace correlation |
 
 ### communication-behavior (6 skills)
@@ -146,7 +147,7 @@ Frontend development with React and modern tooling.
 | `ui-design-principles` | Design systems, implementation-ready interfaces |
 | `agent-browser` | Browser automation for web testing, form filling, screenshots |
 
-### documentation-architecture (7 skills)
+### documentation-architecture (8 skills)
 
 Documentation standards and system architecture decisions.
 
@@ -159,6 +160,7 @@ Documentation standards and system architecture decisions.
 | `design-principles` | Fail-fast, no `any`, domain naming, YAGNI |
 | `spine-framework` | SPINE structure for technical articles |
 | `policy-story-explainer` | Story-led policy rewrites that preserve meaning |
+| `policy-html-explainer` | Self-contained HTML policy pages with diagrams and an understanding checklist |
 
 ### debugging-analysis (2 skills)
 
@@ -176,6 +178,18 @@ Meta-skill for creating your own Claude Code skills.
 | Skill | Description |
 |-------|-------------|
 | `skill-authoring` | Guide for creating, editing, and reviewing skills |
+
+### Verify on stop (typecheck + lint)
+
+The base plugin ships a `Stop` hook (`hooks/hooks.json` → `hooks/tools/checks.sh`) that runs **once when Claude finishes a turn** and typechecks + lints the project. If anything fails, the errors are sent back to Claude and it must fix them before it can stop.
+
+- Runs only in TypeScript projects (`package.json` + `tsconfig.json` present).
+- **Typecheck:** uses the project's `typecheck` script, or falls back to the locally-installed `tsc --noEmit`.
+- **Lint:** runs the project's `lint` script when one exists.
+- **Tests:** opt-in — set `HOOK_RUN_TESTS=1` to also run the project's `test` script (off by default because suites are slow).
+- It's a `Stop` hook (not `PostToolUse`) so it runs once on a consistent tree, not after every individual edit. A `stop_hook_active` guard prevents loops on unfixable failures.
+
+To make it advisory instead of blocking, change `exit 2` → `exit 0` in `checks.sh`.
 
 ### code-review
 
@@ -273,6 +287,17 @@ Infrastructure
 - **Never throw** - Errors are values, not exceptions
 - **Composition over inheritance** - Workflows compose functions
 - **Rules over rituals** - ESLint enforces patterns, not documentation
+
+## Validating skills
+
+After editing skills, from the repo root:
+
+```bash
+node scripts/validate-skill-metadata.mjs skills
+node scripts/validate-skill-links.mjs skills
+```
+
+Skills follow the create-skill contract: routing lives in frontmatter (`Use this skill when` + `Do not use when/for`), bodies stay compact with progressive disclosure under `references/`, and cross-skill refs use skill names only. See `CLAUDE.md` and `skill-authoring`.
 
 ## Based On
 

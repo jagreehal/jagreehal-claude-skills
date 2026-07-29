@@ -7,19 +7,44 @@
 #
 # Usage:
 #   scripts/scaffold-component.sh <ComponentName> [target-dir]
+#   scripts/scaffold-component.sh --help
 #
 #   <ComponentName>  PascalCase name (required), e.g. TodoList
 #   [target-dir]     Directory to create the files in (default: current dir)
 #
 # Refuses to overwrite existing files. Assumes a "@/" alias to src/ and that
-# the harness from SCAFFOLD.md exists (@/test/utils, @/msw/fixtures).
+# the harness from references/scaffold.md exists (@/test/utils, @/msw/fixtures).
 set -euo pipefail
 
 die() { printf 'error: %s\n' "$1" >&2; exit 1; }
 
+usage() {
+  cat <<'EOF'
+Usage: scaffold-component.sh <ComponentName> [target-dir]
+       scaffold-component.sh --help
+
+Generate the testable + storybookable component trio:
+  <Name>.tsx           prop-driven component (no API/router imports)
+  <Name>.stories.tsx   Default story with fn() handlers
+  <Name>.test.tsx      renderWithProviders smoke test
+
+Arguments:
+  ComponentName  PascalCase name (required), e.g. TodoList
+  target-dir     Directory for the files (default: current directory)
+
+Refuses to overwrite existing files. Assumes a "@/" alias to src/ and that
+the harness from references/scaffold.md exists (@/test/utils, @/msw/fixtures).
+EOF
+}
+
+if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
+  usage
+  exit 0
+fi
+
 NAME="${1:-}"
 DIR="${2:-.}"
-[ -n "$NAME" ] || die "component name required — usage: scaffold-component.sh <ComponentName> [target-dir]"
+[ -n "$NAME" ] || die "component name required — run with --help for usage"
 # Locale-proof PascalCase check: an explicit uppercase set, not the [A-Z] range
 # (in some locales [A-Z] also matches lowercase letters).
 case "$NAME" in

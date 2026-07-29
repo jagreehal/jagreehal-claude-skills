@@ -1,6 +1,6 @@
 # Scaffold: Harness Boilerplate
 
-Copy-paste setup files for the [react-testable-storybookable](SKILL.md) recipe. Create these once per project; everything else is per-component. Paths assume a `@/` alias to `src/`.
+Copy-paste setup files for the `react-testable-storybookable` recipe. Create these once per project; everything else is per-component. Paths assume a `@/` alias to `src/`.
 
 ## `src/test/utils.tsx`: renderWithProviders
 

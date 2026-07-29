@@ -17,9 +17,21 @@ set -euo pipefail
 
 die() { printf 'error: %s\n' "$1" >&2; exit "${2:-1}"; }
 
+if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
+  cat <<'EOF'
+Usage: create-worktree.sh <branch-name> [base-dir]
+
+  <branch-name>  Feature branch to create in the new worktree (required).
+  [base-dir]     Worktree parent. If omitted: existing .worktrees/ >
+                 existing worktrees/ > $WORKTREE_DIR/<project>.
+
+Exit codes: 0 ok · 1 usage/precondition · 2 not git-ignored · 3 baseline tests failed
+EOF
+  exit 0
+fi
+
 BRANCH="${1:-}"
 [ -n "$BRANCH" ] || die "branch name required — usage: create-worktree.sh <branch-name> [base-dir]"
-
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "not inside a git repository"
 ROOT="$(git rev-parse --show-toplevel)"
 PROJECT="$(basename "$ROOT")"

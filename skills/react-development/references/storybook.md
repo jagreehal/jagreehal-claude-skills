@@ -1,6 +1,6 @@
 # Storybook-First Development
 
-Build UIs before backends exist so stakeholders give feedback before integration. Supports [react-development](SKILL.md). For full page-level user-journey storyboards (signup/checkout flows), see [storybook-journeys](../storybook-journeys/SKILL.md).
+Build UIs before backends exist so stakeholders give feedback before integration. Supports `react-development`. For full page-level user-journey storyboards (signup/checkout flows), use `storybook-journeys`.
 
 ## Required: Every Component Has Stories
 
