@@ -60,7 +60,7 @@ npx stryker run --incremental --force --mutate src/pricing.ts:42-57
 | Category | Meaning | Action |
 |----------|---------|--------|
 | Killed | Tests failed | None |
-| Survived | Tests passed | Strengthen unless equivalent |
+| Survived | Tests passed | Strengthen the assertion **or** change the input, unless equivalent |
 | No Coverage | Untouched | Add behavior test |
 | Equivalent | Same observable behavior | Note; skip |
 

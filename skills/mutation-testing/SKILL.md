@@ -6,7 +6,7 @@ description: >-
   catch real faults, tuning Stryker, or improving weak suites after green
   coverage. Do not use when/for writing the first tests (use writing-tests) or
   load/chaos testing (use performance-testing).
-version: 1.1.0
+version: 1.2.0
 libraries: ["@stryker-mutator/core", "@stryker-mutator/vitest-runner"]
 ---
 
@@ -28,7 +28,7 @@ libraries: ["@stryker-mutator/core", "@stryker-mutator/vitest-runner"]
 1. **Inspect** — Find package manager, runner, Stryker config; `git diff <base>...HEAD --name-only`. Monorepo: smallest affected package first.
 2. **Setup if missing** — `npm init stryker@latest`; Vitest plugin; `coverageAnalysis: perTest`; mutate `src/**/*.ts` excluding tests. Add scripts: `mutation`, `mutation:incremental`, `mutation:diff`. Before editing config details, read [references/setup.md](references/setup.md).
 3. **Run** — Prefer `mutation:diff` for branch feedback. Full `mutation` for first setup / shared infra / CI gates.
-4. **Triage** — Killed: ok. Survived: strengthen unless equivalent. No Coverage: add behavior test. High-value code (money, permissions, safety): fix immediately. Subtle/unspecified: ask user with concrete choices.
+4. **Triage** — Killed: ok. Survived: strengthen the assertion **or** change the input (equal original/mutant results for the current input means no assertion can kill it), unless equivalent. No Coverage: add behavior test. High-value code (money, permissions, safety): fix immediately. Subtle/unspecified: ask user with concrete choices.
 5. **Kill survivors (TDD)** — Keep mutant → write smallest failing behavior test → restore code → verify pass → re-run scoped mutate then diff. Assert returns, persisted state, events — not implementation details.
 6. **CI** — Start report-only; add failing thresholds after a baseline. Persist HTML/clear-text artifacts. Incremental locally; force full periodically.
 
