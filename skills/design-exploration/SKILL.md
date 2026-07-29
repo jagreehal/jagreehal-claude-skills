@@ -1,169 +1,46 @@
 ---
 name: design-exploration
-description: Explores user intent, requirements, and trade-offs through collaborative dialogue before any code is written, producing a validated design document. Use before creating features, building components, or making significant behavior changes. Use when requirements are ambiguous, when an architectural decision is imminent, or when you are tempted to start coding without a shared understanding of what "done" means.
-version: 1.1.0
+description: >-
+  Explores intent, requirements, and trade-offs through dialogue before code,
+  producing a validated design document. Use this skill when requirements are
+  ambiguous before features, components, or significant behavior changes. Do not
+  use when/for bite-sized coding plans after design is approved (use
+  implementation-planning) or debugging an existing failure.
+version: 1.2.0
 ---
 
 # Design Exploration
 
-## Overview
+## Critical rules
 
-Turn an idea into a fully-formed design through collaborative dialogue, then write it down before any production code exists. The design document is the shared source of truth between you and the human: it defines what we are building, why, and how we will know it is done. Code without an agreed design is guessing, and guessing at speed is how an agent produces a confident, well-tested implementation of the wrong thing.
+- `NO IMPLEMENTATION WITHOUT DESIGN AGREEMENT FIRST`. No production code until the human validates the design.
+- One question per message; prefer multiple choice when options are known.
+- Present 2-3 approaches with trade-offs and a recommendation — never only one option.
+- YAGNI ruthlessly. Never silently fill ambiguous requirements.
+- Present design in 200-300 word sections; confirm each before continuing.
+- Before questioning patterns or writing the doc, read [references/process-and-template.md](references/process-and-template.md).
 
-The core principle is an iron law:
+## Workflow
 
-```
-NO IMPLEMENTATION WITHOUT DESIGN AGREEMENT FIRST
-```
+1. Understand context: project state, related code, existing patterns.
+2. Clarify intent: purpose, constraints, success criteria — one question at a time.
+3. Explore 2-3 approaches with explicit trade-offs; lead with recommendation.
+4. Present design in sections (architecture, components, data flow, errors, testing); confirm each.
+5. Write validated design to `docs/plans/YYYY-MM-DD-<topic>-design.md`, commit, ask ready for implementation (`implementation-planning` / `git-worktrees`).
 
-If the design has not been validated by the human, you cannot write production code. The entire value of this skill is surfacing misunderstandings *before* they get encoded.
+## Resources
 
-## When to Use
+- [references/process-and-template.md](references/process-and-template.md) — question patterns, YAGNI, design template. Read during clarification and documentation.
 
-- Before creating a new feature
-- Before building a new component
-- Before a significant behavior change
-- Before making an architectural decision
-- When requirements are ambiguous or only exist as a vague idea
-- Before complex refactoring
+## Validation
 
-**When NOT to use:** Single-file, single-function changes with unambiguous, self-contained requirements; typo fixes; or work where the design is already documented and approved.
+- [ ] Existing state and patterns understood
+- [ ] Ambiguities clarified one question at a time
+- [ ] 2-3 approaches with trade-offs and recommendation
+- [ ] Design covers architecture, components, data flow, errors, testing
+- [ ] Human approved each section; doc saved and committed
 
-**Related:** Feed the output into [implementation-planning](../implementation-planning/SKILL.md) to turn the validated design into tasks. Isolate the work in a [git-worktrees](../git-worktrees/SKILL.md) workspace if it needs to run in parallel. Implementation follows [tdd-workflow](../tdd-workflow/SKILL.md).
+## Constraints
 
-## The Process
-
-### Phase 1: Understand Context
-
-- Check current project state: files, docs, recent commits
-- Understand what exists before proposing changes
-- Review related code to learn existing patterns and conventions
-
-### Phase 2: Clarify Intent
-
-- Ask questions one at a time; never bundle multiple questions into one message
-- Prefer multiple choice when the option space is known
-- Focus on purpose, constraints, and success criteria
-- Never assume requirements without asking
-- Never skip clarification because "it seems obvious"
-
-### Phase 3: Explore Approaches
-
-- Propose 2-3 different approaches with explicit trade-offs (complexity, performance, maintainability)
-- Lead with your recommendation and explain why
-- Never present only one option
-
-### Phase 4: Present Design
-
-- Break the design into sections of 200-300 words each
-- Ask after each section whether it looks right before continuing
-- Cover architecture, components, data flow, error handling, and testing
-- Be ready to backtrack and re-clarify
-- Never dump the entire design in one massive message
-
-### Phase 5: Document and Proceed
-
-- Write the validated design to `docs/plans/YYYY-MM-DD-<topic>-design.md`
-- Commit the design document; it belongs in version control alongside the code
-- Ask "Ready to set up for implementation?"
-
-## Question Patterns
-
-**Good: multiple choice**
-```
-How should we handle authentication?
-
-1. JWT tokens (stateless, scalable)
-2. Session cookies (simpler, server-managed)
-3. OAuth delegation (external provider)
-
-Which fits your needs?
-```
-
-**Good: focused open-ended**
-```
-What should happen when a user's session expires mid-operation?
-```
-
-**Bad: multiple questions at once**
-```
-What auth method? How should errors be handled? What about rate limiting?
-```
-
-**Bad: leading question**
-```
-You want JWT tokens, right?
-```
-
-## YAGNI Ruthlessly
-
-- Remove unnecessary features from every design
-- Challenge every "nice to have"
-- Ask "Do we need this for v1?"
-- Never add features "while we're at it"
-- Never design for hypothetical future requirements
-
-## Design Document Template
-
-```markdown
-# [Feature Name] Design
-
-**Goal:** [One sentence]
-
-**Constraints:**
-- [List constraints]
-
-## Architecture
-
-[2-3 sentences + diagram if helpful]
-
-## Components
-
-### [Component 1]
-- Purpose:
-- Inputs:
-- Outputs:
-- Error cases:
-
-## Data Flow
-
-[Sequence or flow description]
-
-## Error Handling
-
-| Error | Response |
-|-------|----------|
-| ... | ... |
-
-## Testing Strategy
-
-- Unit: [what]
-- Integration: [what]
-- Edge cases: [list]
-
-## Open Questions
-
-- [ ] [Any unresolved decisions]
-```
-
-## Red Flags
-
-If you catch yourself doing any of these, STOP and return to the appropriate phase:
-
-- Starting to write code before the design is validated
-- Presenting the entire design at once
-- Asking multiple questions in one message
-- Offering only one approach
-- Adding features "just in case"
-- Silently filling in ambiguous requirements instead of asking
-
-## Verification
-
-Before proceeding to planning, confirm:
-
-- [ ] You understand the existing project state and patterns
-- [ ] All ambiguous requirements were clarified one question at a time
-- [ ] 2-3 approaches were presented with trade-offs and a recommendation
-- [ ] The design covers architecture, components, data flow, error handling, and testing
-- [ ] The human has reviewed and approved each section
-- [ ] The design document is saved to `docs/plans/` and committed
+- Skip for unambiguous single-file changes, typos, or already-approved designs.
+- Related: `implementation-planning`, `git-worktrees`, `tdd-workflow`.
